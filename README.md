@@ -1,10 +1,10 @@
 
-MarketSense Cloud V4.3
+MarketSense Cloud V4.4
 
-功能：
-- 市场摘要
-- 情绪评分
-- Cloud部署结构
+Tencent cloud data provider version.
 
-启动：
+Main:
+main_dashboard.py
+
+Run:
 python -m streamlit run main_dashboard.py
