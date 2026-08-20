@@ -1,14 +1,10 @@
 
-MarketSense Cloud V4.2.1
+MarketSense Cloud V4.3
 
-Streamlit Cloud friendly version.
+功能：
+- 市场摘要
+- 情绪评分
+- Cloud部署结构
 
-Main file:
-main_dashboard.py
-
-Run locally:
+启动：
 python -m streamlit run main_dashboard.py
-
-Deploy on Streamlit Cloud:
-Set main file path:
-main_dashboard.py

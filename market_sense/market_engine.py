@@ -1,27 +1,24 @@
 
-from datetime import datetime
+def score_market(data):
 
-
-def calculate_score(up, down, limit_up, limit_down):
-
-    total = up + down
+    total = data["up"] + data["down"]
 
     if total == 0:
         return 50
 
     score = 50
 
-    ratio = up / total
+    ratio = data["up"] / total
 
     if ratio > 0.7:
         score += 25
     elif ratio < 0.3:
         score -= 25
 
-    if limit_up > 50:
+    if data["limit_up"] > 50:
         score += 15
 
-    if limit_down > 20:
+    if data["limit_down"] > 20:
         score -= 20
 
     return max(0, min(score, 100))
@@ -30,14 +27,12 @@ def calculate_score(up, down, limit_up, limit_down):
 def weather(score):
 
     if score >= 80:
-        return "🟢 晴朗"
-    elif score >= 60:
-        return "🟡 多云"
-    elif score >= 40:
-        return "🟠 阴天"
+        return "🟢 强势扩散"
 
-    return "🔴 暴雨"
+    if score >= 60:
+        return "🟡 震荡偏强"
 
+    if score >= 40:
+        return "🟠 分歧"
 
-def update_time():
-    return datetime.now().strftime("%Y-%m-%d %H:%M:%S")
+    return "🔴 弱势"
